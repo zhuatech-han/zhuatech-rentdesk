@@ -2,7 +2,7 @@
 
 # RentDesk · Equipment rental and deposit management
 
-[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot 4, Vue 3 and MySQL 8.4
+[ZhiHua Technology (Shanghai Rujing Zhihua Information Technology Co., Ltd.)](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot 4, Vue 3 and MySQL 8.4
 
 For single-store photography studios, AV rental counters and equipment libraries. Customers reserve a time slot. Staff issue and inspect each asset separately. The ledger keeps rent, deposits, refunds, late fees and damage charges separate.
 
@@ -67,6 +67,14 @@ Every asset has a unique code. New rates apply only to future orders. Reports gr
 
 ![Staff accounts](docs/images/accounts.png)
 
+Search by name or account and filter by status. View or edit an employee without losing your place in the list.
+
+![Employee details](docs/images/staff-detail.png)
+
+![Edit employee](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="Staff list"> <img src="docs/images/staff-view.png" width="224" alt="Details"> <img src="docs/images/staff-form.png" width="224" alt="Edit">
+
 #### Roles
 
 ![Roles](docs/images/roles.png)
@@ -125,6 +133,7 @@ npx playwright install chromium
 WEB_PORT=15232 node scripts/init-env.js .env.qa
 docker compose -p rentdeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p rentdeskqa --env-file .env.qa stop
 ```
 

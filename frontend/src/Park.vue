@@ -290,14 +290,24 @@ async function save() {
     }
   });
 }
+const navigationOpen = ref(false);
 </script>
 <template>
-  <header>
+  <header @keydown.esc="navigationOpen = false" @click="navigationOpen = false">
     <div class="wrap row">
+      <button
+        class="menu-toggle"
+        aria-controls="product-menu"
+        aria-label="导航菜单"
+        :aria-expanded="navigationOpen"
+        @click.stop="navigationOpen = !navigationOpen"
+      >
+        <i class="next-icon next-icon-menu next-medium" aria-hidden="true"></i>
+      </button>
       <a class="brand row" href="#catalog"
         ><img :src="'/brand/logo.jpg'" alt="" />知华科技</a
       ><b>设备租赁</b><span class="push"></span>
-      <nav class="row">
+      <nav id="product-menu" class="row" :class="{ open: navigationOpen }">
         <a
           v-for="(label, k) in {
             catalog: '器材目录',
@@ -321,6 +331,7 @@ async function save() {
         </button>
       </nav>
     </div>
+    <div v-if="navigationOpen" class="menu-shade"></div>
   </header>
   <main class="wrap">
     <p v-if="error && !dialog?.open" role="alert">
